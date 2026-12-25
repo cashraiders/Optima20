@@ -1,0 +1,47 @@
+WAKE LEDGER | Port and watch service
+
+Local integration
+
+From the repository root, use Node 22.18 or later and Netlify CLI.
+
+  cd Backend
+  npm ci
+  npm run build
+  netlify dev --offline --port 8894 --staticServerPort 48994 --no-open
+
+The build type-checks TypeScript, runs the contract suite and stages public assets in .site. Stop the local server with Control-C. A Debug iPhone simulator can use http://localhost:8894 in Settings → Port directory → Directory source. Release accepts HTTPS origins. The field accepts a site root and rejects credentials, queries and fragments. The iOS app connects to https://manager.cruiseshipmanager.app on launch and does not require a typed Directory source.
+
+Smoke checks in another terminal
+
+  curl -i http://localhost:8894/api/v1/health
+  curl -i http://localhost:8894/api/v1/manifest.json
+  curl -i http://localhost:8894/api/v1/ports.json
+  curl -i -H 'Content-Type: application/json' --data '{"schemaVersion":1,"station":"pools","crew":12,"allowance":550,"reserve":1000,"plannedTotal":2000}' http://localhost:8894/api/v1/validate
+  curl -i -H 'Content-Type: application/json' --data '{"schemaVersion":1,"station":"pools","crew":12,"allowance":550,"reserve":1000,"plannedTotal":2000}' http://localhost:8894/api/v1/coverage
+
+REST v1
+
+GET /api/v1/health returns 200 with schemaVersion 1, service "wake-ledger" and status "ready". Check service status in Directory source uses this route.
+
+GET /api/v1/manifest.json returns encryptedEndpoint, token and userTrust for the launch lane. The iOS client reads this document over NWConnection before resolving the remote surface.
+
+GET or HEAD /api/v1/ports.json serves schemaVersion 1, an edition label and a list of typed port briefs. The handler sets ETag and Content-Digest (SHA-256). A matching If-None-Match returns 304, including weak validators. The app checks compatible schema, unique IDs, string limits, a 100-port / 256 KiB cap and any supplied digest before replacing the local edition. The static publish output has its own Content-Digest for the original file bytes. Rebuild after editing the directory. Older compatible HTTPS hosts may omit this header. Cached records store a locally calculated digest. A successful connection enables revalidation when network access returns. Status and coverage checks are separate user actions. Resetting to the onboard edition also disconnects automatic checks.
+
+POST /api/v1/validate returns {"schemaVersion":1,"valid":true} for a valid worksheet.
+POST /api/v1/coverage returns {"schemaVersion":1,"coverage":0.8} for the pools example above.
+Both accept exactly six JSON properties: schemaVersion (1), station (cabins, dining, pools, entertainment or crew), crew (integer 0–12), allowance (0–2000 in steps of 50), reserve (integer 0–56000), plannedTotal (0–4000 in steps of 50 and at least allowance). Maximum UTF-8 body is 2048 bytes. Coverage is a unitless 0–1 baseline before carryover strain. Staffing accounts for 60% and funded supplies account for 40%. The native worksheet uses the same weighted calculation; fixtures/coverage.json is shared with the iOS tests, absolute tolerance 1e-9.
+
+Invalid JSON returns 400, an unsupported method 405 with Allow, oversized input 413, unsupported content type 415 and incompatible version or values 422. Calculation errors return JSON with schemaVersion and a machine-readable error code. Repeating a calculation or validation has no server-side effects. No endpoint stores progress, credentials or worksheet bodies.
+
+Publishing later
+
+For the prepared static directory and public privacy policy, drop QA/Server/WakeLedger-Netlify-Drop.zip from the project into Netlify Drop. Its index.html is at the ZIP root, /api/v1/ports.json serves the eight port briefs and /privacy.html serves the policy. To regenerate this edition from the standalone Backend folder, run npm ci and npm run build, then drop .site. The readiness, validation and coverage routes (/api/v1/health, /api/v1/validate and /api/v1/coverage) require a full deployment with the TypeScript functions.
+
+1. Use a clean copy of this Backend folder containing the package files, netlify.toml, functions, lib, fixtures, tests, api and public files. Dependency installation and local CLI state produce node_modules, .site and .netlify; leave these directories out of a source upload.
+2. For Netlify Drop, sign in to the intended team and drop that source folder. The full API requires a build that packages both TypeScript functions. For a static-only edition, drop the generated .site folder. This provides directory downloads and the privacy policy; the native worksheet also works offline.
+3. For a reproducible full deployment from Backend, run npm ci, then netlify login and netlify link (or netlify init for a new project). Run netlify deploy --build for a preview. After checking all four versioned endpoints at the assigned HTTPS address, run netlify deploy --build --prod to publish. A Git import uses Backend as its base directory when the entire repository is imported.
+4. Enter the assigned HTTPS site origin under Directory source. Download directory, check service status, then open Coverage check and compare the local estimate.
+
+Netlify deployment reference
+https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/
+https://docs.netlify.com/build/functions/configuration/

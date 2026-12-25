@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "edition": "1.0",
+  "ports": [
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "country": "Spain",
+      "route": "Riviera",
+      "call": "departure",
+      "opening": "Use the first Mediterranean embarkation to rehearse a gap between luggage acceptance and cabin release.",
+      "turnaround": "Split arriving guests into two streams at reception. Give guests with ready cabins their keys and route early arrivals toward a staffed waiting area.",
+      "hospitality": "Open a short lunch service while cabins turn over. Record special meal requests at one desk so that the galley receives a single count.",
+      "recovery": "If a transfer arrives late, assign one host to the delayed group. Keep the remaining cabin attendants on their original release sequence."
+    },
+    {
+      "id": "marseille",
+      "name": "Marseille",
+      "country": "France",
+      "route": "Riviera",
+      "call": "arrival",
+      "opening": "Work through a French port call where tour returns overlap with guests staying aboard for lunch.",
+      "turnaround": "Ask excursion hosts for return group sizes. Designate a return lounge before the first group reaches reception.",
+      "hospitality": "Keep a compact lunch line open on board. Hold a separate snack tray for the returning groups so replenishment does not interrupt seated service.",
+      "recovery": "If several groups return together, stagger lounge announcements and move a spare host to the busiest queue."
+    },
+    {
+      "id": "athens",
+      "name": "Athens",
+      "country": "Greece",
+      "route": "Aegean",
+      "call": "departure",
+      "opening": "Plan a departure from the Athens area with early arrivals, afternoon transfers and a late first sitting.",
+      "turnaround": "Give transfer hosts the latest cabin-release list. Set a single meeting point for families arriving in separate groups.",
+      "hospitality": "Arrange a staffed water station at the embarkation lounge. Offer an early light meal to guests who will miss their usual lunch.",
+      "recovery": "If the transfer window stretches, move the welcome briefing into two sittings and keep an updated schedule at reception."
+    },
+    {
+      "id": "rhodes",
+      "name": "Rhodes",
+      "country": "Greece",
+      "route": "Aegean",
+      "call": "arrival",
+      "opening": "Rehearse the transition from a morning ashore to an afternoon of pool and terrace demand.",
+      "turnaround": "Confirm excursion counts with the host at each return window. Schedule a short cabin-service block while most guests are ashore.",
+      "hospitality": "Prepare towels and drinking water before lunch ends. Keep shaded seating visible on the guest briefing board.",
+      "recovery": "If outside seating becomes uncomfortable, move the welcome-back service indoors and release one pool attendant to guide returning groups."
+    },
+    {
+      "id": "bergen",
+      "name": "Bergen",
+      "country": "Norway",
+      "route": "Nordic",
+      "call": "departure",
+      "opening": "Build a rain-ready departure plan for western Norway, with sheltered orientation and room for wet outerwear.",
+      "turnaround": "Set aside a sheltered place for group check-in. Keep bags clear of the route from the arrival lounge to the lifts.",
+      "hospitality": "Brief one lounge host to explain indoor activities. Place a towel return and a warm-drink station along the indoor route.",
+      "recovery": "If the outside welcome session moves inside, split the group between two lounge briefings and update the cabin information cards."
+    },
+    {
+      "id": "alesund",
+      "name": "Ålesund",
+      "country": "Norway",
+      "route": "Nordic",
+      "call": "arrival",
+      "opening": "Prepare a sheltered return from a Norwegian port visit while keeping the evening hospitality shift intact.",
+      "turnaround": "Reserve indoor space for early returners. Agree a single group handover point between excursion hosts and the reception team.",
+      "hospitality": "Stage warm drinks in small batches. Keep one quiet seating area available for guests who skip the afternoon activity.",
+      "recovery": "If a walking group returns early, bring forward one indoor briefing and leave the dinner setup team on its original shift."
+    },
+    {
+      "id": "venice",
+      "name": "Venice",
+      "country": "Italy",
+      "route": "Adriatic",
+      "call": "departure",
+      "opening": "Use a Venice-area embarkation exercise to coordinate land transfers and separately delivered luggage.",
+      "turnaround": "Confirm the assigned terminal and transfer meeting point in the voyage briefing. Keep a luggage contact at reception until the last coach arrives.",
+      "hospitality": "Post the first meal window at check-in. Offer a light alternative at the lounge for guests waiting for their bags.",
+      "recovery": "If luggage trails a transfer group, record the affected cabin numbers and appoint one host to give updates directly to those guests."
+    },
+    {
+      "id": "dubrovnik",
+      "name": "Dubrovnik",
+      "country": "Croatia",
+      "route": "Adriatic",
+      "call": "arrival",
+      "opening": "Coordinate staggered shore visits with the final cabin checks on an Adriatic arrival day.",
+      "turnaround": "Assign a meeting point to each shore group. Keep cabin-clearance messages with reception so returning guests receive consistent directions.",
+      "hospitality": "Offer a short breakfast window before the first group leaves. Keep a later sitting available for guests spending the morning aboard.",
+      "recovery": "If a tour returns during the final briefing, repeat the essential announcements for that group and record who received the updated handover."
+    }
+  ]
+}

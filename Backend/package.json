@@ -1,0 +1,13 @@
+{
+  "name": "wake-ledger-service",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.ts",
+    "build": "npm run typecheck && npm test && node lib/stage.ts"
+  },
+  "devDependencies": { "@types/node": "22.15.30", "typescript": "5.9.3" }
+}

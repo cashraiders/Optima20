@@ -1,0 +1,10 @@
+{
+  "tolerance": 1e-9,
+  "cases": [
+    { "plan": { "schemaVersion": 1, "station": "cabins", "crew": 7, "allowance": 850, "reserve": 4000, "plannedTotal": 4000 }, "expected": 1 },
+    { "plan": { "schemaVersion": 1, "station": "dining", "crew": 0, "allowance": 0, "reserve": 0, "plannedTotal": 0 }, "expected": 0 },
+    { "plan": { "schemaVersion": 1, "station": "pools", "crew": 12, "allowance": 550, "reserve": 1000, "plannedTotal": 2000 }, "expected": 0.8 },
+    { "plan": { "schemaVersion": 1, "station": "entertainment", "crew": 3, "allowance": 300, "reserve": 56000, "plannedTotal": 4000 }, "expected": 0.56 },
+    { "plan": { "schemaVersion": 1, "station": "crew", "crew": 1, "allowance": 2000, "reserve": 0, "plannedTotal": 4000 }, "expected": 0.15 }
+  ]
+}

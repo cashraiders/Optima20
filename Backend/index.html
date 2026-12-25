@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Wake Ledger | Port directory service</title>
+  <style>
+    :root { --ink:#142e39; --signal:#a33c0c; --paper:#fffdf8; --rule:#cbd3ca; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.6 system-ui,sans-serif; }
+    main { max-width:42rem; margin:clamp(2rem,10vw,8rem) auto; padding:0 1.5rem; }
+    header { padding-bottom:1.5rem; border-bottom:2px solid var(--ink); }
+    h1 { font-size:clamp(2.4rem,9vw,4.4rem); line-height:1.05; letter-spacing:-.06em; margin:.5rem 0 0; }
+    header small { color:var(--signal); font-weight:750; letter-spacing:.14em; }
+    a { color:var(--signal); font-weight:650; text-underline-offset:.2em; }
+    h2 { margin:2rem 0 .4rem; font-size:1.15rem; }
+    p { margin:.4rem 0; } footer { margin-top:2rem; border-top:1px solid var(--rule); padding-top:1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><small>WAKE LEDGER</small><h1>Port directory</h1></header>
+    <p>Departure and arrival desk notes for the Riviera, Aegean, Nordic and Adriatic passage exercises.</p>
+    <h2>Connect the iOS app</h2>
+    <p>The iOS app loads this directory from the published HTTPS origin on launch. Settings still show the saved edition and an optional refresh.</p>
+    <h2>Public feed</h2>
+    <p><a href="api/v1/ports.json">Open the port directory JSON</a></p>
+    <footer>The service supplies port notes and optional baseline coverage checks. Saved voyages and logs stay on the device. <a href="privacy.html">Privacy policy</a></footer>
+  </main>
+</body>
+</html>

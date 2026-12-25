@@ -1,0 +1,10 @@
+/netlify/*    /index.html    404!
+/netlify.toml /index.html    404!
+/.site/*      /index.html    404!
+/lib/*             /index.html 404!
+/tests/*           /index.html 404!
+/fixtures/*        /index.html 404!
+/node_modules/*    /index.html 404!
+/package.json      /index.html 404!
+/package-lock.json /index.html 404!
+/tsconfig.json     /index.html 404!
